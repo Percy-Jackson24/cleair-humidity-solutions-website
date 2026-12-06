@@ -201,7 +201,7 @@ function App() {
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
         <a data-testid="nav-collection" href="#collection" onClick={() => setMenuOpen(false)}>Collection</a>
         <a data-testid="nav-industries" href="#industries" onClick={() => setMenuOpen(false)}>Industries</a>
-        <a data-testid="nav-testimonials" href="#testimonials" onClick={() => setMenuOpen(false)}>Clients</a>
+        <a data-testid="nav-testimonials" href="#testimonials" onClick={() => setMenuOpen(false)}>Reviews</a>
         <a data-testid="nav-why" href="#why" onClick={() => setMenuOpen(false)}>Why dehumidify</a>
         <a data-testid="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
       </div>
@@ -222,7 +222,7 @@ function App() {
       <div className="hero-index">01 <span>/ 07</span></div>
     </section>
 
-    <div className="marquee" data-testid="editorial-marquee"><div>CONTROLLED HUMIDITY. PROTECTED SPACES. <i>✳</i> CONTROLLED HUMIDITY. PROTECTED SPACES. <i>✳</i></div></div>
+    <div className="marquee" data-testid="editorial-marquee"><div>CONTROLLED HUMIDITY. PROTECTED SPACES. <i>⁕</i> CONTROLLED HUMIDITY. PROTECTED SPACES. <i>⁕</i></div></div>
 
     <section className="intro section-pad" id="approach" data-testid="approach-section">
       <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: .3 }} variants={reveal} className="section-kicker">01 / The CleAir standard</motion.div>
