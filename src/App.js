@@ -328,7 +328,7 @@ function App() {
       <div className="contact-bottom">
         <div>
           <p className="contact-lede">Tell us what your space needs. We’ll size the right unit and call you back the same day.</p>
-          <EnquiryForm />
+        
           <a data-testid="download-brochure-button" href={BROCHURE_URL} target="_blank" rel="noreferrer" className="brochure-banner"><Download size={18} /><span><strong>Download the brochure</strong><em>Full home range, specs & sizing guide — PDF</em></span><ArrowUpRight size={16} /></a>
         </div>
         <div className="contact-actions">
