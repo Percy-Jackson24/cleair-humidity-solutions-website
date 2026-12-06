@@ -1,0 +1,203 @@
+.nav {
+  height: 100px;
+}
+
+.hero {
+  min-height: calc(100vh - 100px);
+}
+
+.brand {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+/* Logo sized so the "Humidity Solutions" tagline stays legible */
+.brand img {
+  width: auto;
+  height: 78px;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: 0;
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -25px 0 58px;
+}
+
+.category-tabs button {
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 13px 22px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s;
+}
+
+.category-tabs button:hover,
+.category-tabs button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.footer img {
+  width: auto;
+  height: 64px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  filter: invert(1);
+}
+
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 44% 56%;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 7.4vw, 7.5rem);
+  }
+
+  .hero-image-wrap {
+    min-height: 460px;
+  }
+
+  .product-image {
+    height: 340px;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav {
+    height: 82px;
+  }
+
+  .nav-links {
+    top: 82px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .brand img {
+    width: auto;
+    height: 62px;
+  }
+
+  .category-tabs {
+    margin: -8px 0 42px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-tabs button {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .footer img {
+    width: auto;
+    height: 56px;
+  }
+}
+/* ---- Colour accents + hero comma fix ----
+   The "by design." line is indented so the dot of its "i" no longer sits
+   directly under the comma of "Dry air," (that stack read as a semicolon). */
+:root {
+  --accent: #2B4F82;
+  --accent-soft: rgba(43, 79, 130, .10);
+  --brass: #B88942;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse 55% 60% at 12% 38%, var(--accent-soft), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 88% 85%, rgba(176, 138, 82, .10), transparent 70%),
+    var(--paper);
+}
+
+.hero h1 {
+  line-height: .9;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  padding-left: .9em;
+}
+
+.hero .eyebrow {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--brass);
+}
+
+.section-kicker {
+  color: var(--accent);
+}
+
+.circle-link svg {
+  background: var(--accent);
+}
+
+.circle-link {
+  border-bottom-color: var(--accent);
+}
+
+.category-tabs button:hover,
+.category-tabs button.active,
+.action-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.point-card svg,
+.testimonial-card svg,
+.industry-icon {
+  color: var(--accent);
+}
+
+.testimonial-card {
+  border-top-color: var(--brass);
+}
+
+.product-number {
+  color: var(--brass);
+}
+
+h2 i {
+  color: var(--accent);
+}
+
+
+/* richer accent palette */
+:root{--brass:#B88942;--brass-gold:#C99B52;--accent-soft:rgba(43,79,130,.12)}
+.action-brochure{border-color:#CFC4B3;color:#2B4F82}
+.action-brochure:hover{background:#2B4F82;color:#fff;border-color:#2B4F82}
+.marquee i{color:#C99B52}
+.intro .section-kicker,.industries .section-kicker,.testimonials .section-kicker,.why .section-kicker,.contact .section-kicker{color:#B88942}
+.industry-number{color:#B88942}
+.testimonial-card figcaption strong{color:#1A1715}
+.testimonial-card figcaption span{color:#8F6423}
