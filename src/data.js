@@ -357,9 +357,9 @@ export const ninePoints = [
 ];
 export const locations = ["Pune", "Mumbai", "Assam", "Goa", "Chhattisgarh", "Jharkhand"];
 export const testimonials = [
-  ["The OC-90 has run above our coating line for two monsoons without a single humid day on the floor. CleAir sized it right the first time.", "Plant Head", "Pharmaceutical manufacturer, Navi Mumbai"],
-  ["Registration issues vanished within a week of installation. Paper behaves, inks dry, and our press downtime is measurably lower.", "Production Manager", "Printing & packaging unit, Sion"],
-  ["Corridors and linen rooms finally smell fresh through the rains. Housekeeping noticed the difference before we did.", "Director of Engineering", "Boutique hotel, South Mumbai"],
+  ["Hotels", ["Trident", "Sofitel", "Ibis Hotel", "Westin Hotel"]],
+  ["Hospitals", ["Nanavati Hospital", "Hinduja Hospital", "Holy Family Hospital", "SevenHills Hospital"]],
+  ["Pharmaceuticals", ["Ajanta Pharma", "Lupin Ltd", "Centaur Pharma", "Micro Labs Ltd"]],
 ];
 export const stats = [
   ["Over 20,000", "installations nationwide"],

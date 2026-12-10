@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Lenis from "lenis";
-import { ArrowUpRight, Building2, ChevronDown, Download, Factory, Leaf, Mail, MapPin, Menu, Phone, Quote, X, MessageSquare, Star, Send } from "lucide-react";
+import { ArrowUpRight, Building2, ChevronDown, Download, Factory, Leaf, Mail, MapPin, Menu, Phone,X,} from "lucide-react";
 import "@/App.css";
 import "@/ResponsiveFix.css";
 import { BROCHURE_URL, WHATSAPP_GENERAL_MESSAGE, categories, email, industries, locations, logo, ninePoints, phone, products, stats, testimonials, whatsapp } from "@/data";
@@ -31,79 +31,6 @@ function ActionLinks({ product = "your preferred model", brochureLink = null }) 
       </a>
     )}
   </div>;
-}
-
-function ReviewSection() {
-  const [reviews, setReviews] = useState([
-    { name: "Rahul S.", rating: 5, text: "Excellent service and prompt delivery. The ND 12.8 works perfectly in my bedroom.", date: "2 days ago" },
-    { name: "Anita Desai", rating: 5, text: "Very professional team. They helped us choose the right ceiling model for our office.", date: "1 week ago" }
-  ]);
-  const [newReview, setNewReview] = useState({ name: "", text: "", rating: 5 });
-  const [showForm, setShowForm] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const review = { ...newReview, date: "Just now" };
-    setReviews([review, ...reviews]);
-    setNewReview({ name: "", text: "", rating: 5 });
-    setShowForm(false);
-  };
-
-  return (
-    <div className="review-app-section" style={{ marginTop: '40px', borderTop: '1px solid #e2e8f0', paddingTop: '40px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <h3 style={{ fontSize: '20px', fontWeight: '600' }}>Customer Reviews</h3>
-        <button 
-          onClick={() => setShowForm(!showForm)}
-          style={{ padding: '8px 16px', borderRadius: '6px', backgroundColor: '#0f172a', color: 'white', border: 'none', fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
-        >
-          {showForm ? <X size={16} /> : <MessageSquare size={16} />} 
-          {showForm ? "Cancel" : "Write a review"}
-        </button>
-      </div>
-
-      {showForm && (
-        <motion.form initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} onSubmit={handleSubmit} style={{ backgroundColor: '#f8fafc', padding: '24px', borderRadius: '12px', marginBottom: '32px', border: '1px solid #e2e8f0' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
-            <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#475569' }}>
-              Your Name
-              <input required value={newReview.name} onChange={e => setNewReview({...newReview, name: e.target.value})} style={{ width: '100%', marginTop: '4px', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} placeholder="Full name" />
-            </label>
-            <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#475569' }}>
-              Rating
-              <select value={newReview.rating} onChange={e => setNewReview({...newReview, rating: Number(e.target.value)})} style={{ width: '100%', marginTop: '4px', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                <option value="5">5 Stars</option>
-                <option value="4">4 Stars</option>
-                <option value="3">3 Stars</option>
-              </select>
-            </label>
-          </div>
-          <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#475569', marginBottom: '16px' }}>
-            Your Review
-            <textarea required value={newReview.text} onChange={e => setNewReview({...newReview, text: e.target.value})} rows="3" style={{ width: '100%', marginTop: '4px', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} placeholder="Share your experience..." />
-          </label>
-          <button type="submit" style={{ width: '100%', padding: '12px', borderRadius: '6px', backgroundColor: '#0f172a', color: 'white', border: 'none', fontWeight: '600', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-            Post Review <Send size={16} />
-          </button>
-        </motion.form>
-      )}
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
-        {reviews.map((r, i) => (
-          <div key={i} style={{ padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0', backgroundColor: 'white' }}>
-            <div style={{ display: 'flex', gap: '2px', marginBottom: '8px' }}>
-              {[...Array(r.rating)].map((_, idx) => <Star key={idx} size={14} fill="#f59e0b" color="#f59e0b" />)}
-            </div>
-            <p style={{ fontSize: '15px', color: '#1e293b', marginBottom: '12px', fontStyle: 'italic' }}>"{r.text}"</p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '14px', fontWeight: '600', color: '#0f172a' }}>{r.name}</span>
-              <span style={{ fontSize: '12px', color: '#64748b' }}>{r.date}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 function EnquiryForm() {
@@ -201,7 +128,7 @@ function App() {
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
         <a data-testid="nav-collection" href="#collection" onClick={() => setMenuOpen(false)}>Collection</a>
         <a data-testid="nav-industries" href="#industries" onClick={() => setMenuOpen(false)}>Industries</a>
-        <a data-testid="nav-testimonials" href="#testimonials" onClick={() => setMenuOpen(false)}>Reviews</a>
+        <a data-testid="nav-testimonials" href="#testimonials" onClick={() => setMenuOpen(false)}>Esteemed Clients </a>
         <a data-testid="nav-why" href="#why" onClick={() => setMenuOpen(false)}>Why dehumidify</a>
         <a data-testid="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
       </div>
@@ -218,11 +145,20 @@ function App() {
           <a data-testid="hero-brochure-button" href={BROCHURE_URL} target="_blank" rel="noreferrer" className="brochure-link"><Download size={15} /> Brochure</a>
         </div>
       </div>
-      <motion.div className="hero-image-wrap" style={{ y: imageY }}><img data-testid="hero-image" src="https://images.unsplash.com/photo-1682184805271-11671b7ecf4c?auto=format&fit=crop&w=1500&q=85" alt="Warm modern living space with controlled indoor climate" /></motion.div>
+       <motion.div className="hero-image-wrap" style={{ y: imageY }} aria-hidden="true">
+
+  <img
+  className="dehumidifier-product"
+  src="hero.png"
+  alt="Origin O12i dehumidifier"
+/>
+
+</motion.div>
+
       <div className="hero-index">01 <span>/ 07</span></div>
     </section>
 
-    <div className="marquee" data-testid="editorial-marquee"><div>CONTROLLED HUMIDITY. PROTECTED SPACES. <i>⁕</i> CONTROLLED HUMIDITY. PROTECTED SPACES. <i>⁕</i></div></div>
+    <div className="marquee" data-testid="editorial-marquee"><div>CONTROLLED HUMIDITY, PROTECTS SPACES. <i>⁕</i> CONTROLLED HUMIDITY, PROTECTS SPACES. <i>⁕</i></div></div>
 
     <section className="intro section-pad" id="approach" data-testid="approach-section">
       <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: .3 }} variants={reveal} className="section-kicker">01 / The CleAir standard</motion.div>
@@ -304,18 +240,21 @@ function App() {
           <h2 style={{ marginBottom: 0 }}>Trusted where <i>humidity</i> costs money.</h2>
         </motion.div>
       </div>
-      <div className="testimonial-grid">
-        {testimonials.map(([quote, person, org], index) => (
-          <motion.figure key={person} initial="hidden" whileInView="show" viewport={{ once: true, amount: .25 }} variants={{ ...reveal, show: { ...reveal.show, transition: { ...reveal.show.transition, delay: index * .08 } } }} className="testimonial-card" data-testid={`testimonial-${index + 1}`}>
-            <Quote size={20} strokeWidth={1.2} />
-            <blockquote style={{ fontSize: '1.1rem', marginBottom: '20px' }}>{quote}</blockquote>
-            <figcaption><strong>{person}</strong><span>{org}</span></figcaption>
-          </motion.figure>
+     <div className="testimonial-grid">
+        {testimonials.map(([sector, clients], index) => (
+          <motion.div key={sector} initial="hidden" whileInView="show" viewport={{ once: true, amount: .25 }} variants={{ ...reveal, show: { ...reveal.show, transition: { ...reveal.show.transition, delay: index * .08 } } }} className="testimonial-card" data-testid={`testimonial-${index + 1}`}>
+            <Building2 size={20} strokeWidth={1.3} style={{ marginBottom: "14px", opacity: 0.7 }} />
+            <h3 style={{ fontSize: "1.45rem", fontWeight: 500, marginBottom: "18px", paddingBottom: "12px", borderBottom: "1px solid rgba(26, 23, 21, 0.12)" }}>{sector}</h3>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "11px" }}>
+              {clients.map((client) => (
+                <li key={client} style={{ fontSize: "1.05rem", color: "#1a1715", fontWeight: 400 }}>{client}</li>
+              ))}
+            </ul>
+          </motion.div>
         ))}
       </div>
       
-      {/* Integrated Live Review System */}
-      <ReviewSection />
+    
     </section>
 
     <section className="manifesto" data-testid="manifesto-section">
@@ -334,7 +273,7 @@ function App() {
         <div className="contact-actions">
           <a data-testid="contact-whatsapp" href={`${whatsapp}?text=${encodeURIComponent(WHATSAPP_GENERAL_MESSAGE)}`} target="_blank" rel="noreferrer"><span>WhatsApp us</span><ArrowUpRight /></a>
           <a data-testid="contact-phone" href={phone}><span>+91 93722 78876</span><Phone /></a>
-          <a data-testid="contact-email" href={email}><span>Sales@cleair.co.in</span><Mail /></a>
+         <div data-testid="contact-email" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", padding: "22px 0", borderBottom: "1px solid rgba(26, 23, 21, 0.14)", cursor: "default" }}><span>Sales@cleair.co.in</span><Mail /></div>
         </div>
       </div>
     </section>
