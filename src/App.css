@@ -143,3 +143,17 @@
   margin-left: 0 !important;
   padding-left: 0 !important;
 }
+@media (max-width: 900px) {
+  .hero-image-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 24px 0 0 0 !important;
+  }
+
+  .dehumidifier-product {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+}
